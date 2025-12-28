@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Registration Flow</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ddd; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+        .result { margin: 10px 0; padding: 10px; background: #f5f5f5; }
+        .error { background: #ffebee; color: #c62828; }
+        .success { background: #e8f5e8; color: #2e7d32; }
+        input { padding: 8px; margin: 5px; width: 200px; }
+    </style>
+</head>
+<body>
+    <h1>Registration Flow Test</h1>
+    
+    <div class="test-section">
+        <h2>Test User Registration with Auto-Login</h2>
+        
+        <div>
+            <label>Name: <input type="text" id="testName" value="Test User"></label><br>
+            <label>Email: <input type="email" id="testEmail" value=""></label><br>
+            <label>Password: <input type="password" id="testPassword" value="testpass123"></label><br>
+            <label>Confirm Password: <input type="password" id="testConfirmPassword" value="testpass123"></label><br>
+            <button onclick="testRegistration()">Test Registration</button>
+        </div>
+        
+        <div id="registrationResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Current Session Status</h2>
+        <button onclick="checkSession()">Check Session</button>
+        <div id="sessionResult" class="result"></div>
+    </div>
+
+    <script>
+        // Generate random email for testing
+        document.getElementById('testEmail').value = 'testuser' + Date.now() + '@example.com';
+        
+        async function testRegistration() {
+            const result = document.getElementById('registrationResult');
+            result.innerHTML = 'Testing registration...';
+            
+            const name = document.getElementById('testName').value;
+            const email = document.getElementById('testEmail').value;
+            const password = document.getElementById('testPassword').value;
+            const confirmPassword = document.getElementById('testConfirmPassword').value;
+            
+            try {
+                const response = await fetch('auth/register.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        password: password,
+                        confirmPassword: confirmPassword
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    result.className = 'result success';
+                    if (data.auto_login && data.user) {
+                        result.innerHTML = `
+                            <h3>✓ Registration and Auto-Login Successful!</h3>
+                            <p><strong>User:</strong> ${data.user.name}</p>
+                            <p><strong>Email:</strong> ${data.user.email}</p>
+                            <p><strong>Role:</strong> ${data.user.role}</p>
+                            <p><strong>Status:</strong> ${data.user.status}</p>
+                            <p><strong>Auto-Login:</strong> Yes</p>
+                            <p>In the real app, user would be redirected to home page now.</p>
+                        `;
+                        
+                        // Store user data like the real app would
+                        localStorage.setItem('currentUser', JSON.stringify(data.user));
+                    } else {
+                        result.innerHTML = `
+                            <h3>✓ Registration Successful (No Auto-Login)</h3>
+                            <p>${data.message}</p>
+                        `;
+                    }
+                } else {
+                    result.className = 'result error';
+                    result.innerHTML = `
+                        <h3>✗ Registration Failed</h3>
+                        <p><strong>Error:</strong> ${data.error || JSON.stringify(data.errors)}</p>
+                    `;
+                }
+            } catch (error) {
+                result.className = 'result error';
+                result.innerHTML = `
+                    <h3>✗ Network Error</h3>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                `;
+            }
+        }
+        
+        async function checkSession() {
+            const result = document.getElementById('sessionResult');
+            result.innerHTML = 'Checking session...';
+            
+            // Check localStorage
+            const storedUser = localStorage.getItem('currentUser');
+            
+            if (storedUser) {
+                const user = JSON.parse(storedUser);
+                result.className = 'result success';
+                result.innerHTML = `
+                    <h3>✓ User Session Found</h3>
+                    <p><strong>Name:</strong> ${user.name}</p>
+                    <p><strong>Email:</strong> ${user.email}</p>
+                    <p><strong>Role:</strong> ${user.role}</p>
+                `;
+            } else {
+                result.className = 'result';
+                result.innerHTML = '<p>No user session found in localStorage</p>';
+            }
+        }
+        
+        // Check session on page load
+        checkSession();
+    </script>
+</body>
+</html>

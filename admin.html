@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Blog - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>Simple Blog - Admin</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <button class="btn btn-secondary" id="logoutBtn">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <div class="admin-container">
+            <!-- Sidebar Navigation -->
+            <aside class="admin-sidebar">
+                <nav class="sidebar-nav">
+                    <ul class="sidebar-menu">
+                        <li><a href="#dashboard" class="sidebar-link active" data-section="dashboard">Dashboard</a></li>
+                        <li><a href="#create-post" class="sidebar-link" data-section="create-post">Create Post</a></li>
+                        <li><a href="#manage-posts" class="sidebar-link" data-section="manage-posts">Manage Posts</a></li>
+                        <li><a href="#manage-users" class="sidebar-link" data-section="manage-users">Manage Users</a></li>
+                        <li><a href="#create-user" class="sidebar-link" data-section="create-user">Create User</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Main Admin Content -->
+            <div class="admin-content">
+                <!-- Dashboard Section -->
+                <section class="admin-section active" id="dashboard">
+                    <h2>Dashboard</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Posts</h3>
+                            <p class="stat-number" id="totalPosts">5</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Published</h3>
+                            <p class="stat-number" id="publishedPosts">4</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Drafts</h3>
+                            <p class="stat-number" id="draftPosts">1</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Users</h3>
+                            <p class="stat-number" id="totalUsers">2</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Create Post Section -->
+                <section class="admin-section" id="create-post">
+                    <h2>Create New Post</h2>
+                    
+                    <!-- Success Message -->
+                    <div class="success-message hidden" id="createPostSuccess">
+                        <p>Post created successfully!</p>
+                    </div>
+
+                    <!-- Create Post Form -->
+                    <form class="create-post-form" id="createPostForm">
+                        <div class="form-group">
+                            <label for="postTitle">Post Title</label>
+                            <input type="text" id="postTitle" name="title" class="form-input" required>
+                            <span class="error-text" id="titleError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="postContent">Post Content</label>
+                            <textarea id="postContent" name="content" class="form-textarea" rows="10" required></textarea>
+                            <span class="error-text" id="contentError"></span>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Publish Post</button>
+                            <button type="button" class="btn btn-secondary" id="saveDraftBtn">Save as Draft</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Manage Posts Section -->
+                <section class="admin-section" id="manage-posts">
+                    <h2>Manage Posts</h2>
+                    
+                    <!-- Posts Table -->
+                    <div class="table-container">
+                        <table class="posts-table">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Author</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="postsTableBody">
+                                <!-- Posts will be dynamically loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Manage Users Section -->
+                <section class="admin-section" id="manage-users">
+                    <h2>Manage Users</h2>
+                    
+                    <!-- Users Table -->
+                    <div class="table-container">
+                        <table class="users-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Last Login</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <!-- Users will be dynamically loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Create User Section -->
+                <section class="admin-section" id="create-user">
+                    <h2>Create New User</h2>
+                    
+                    <!-- Success Message -->
+                    <div class="success-message hidden" id="createUserSuccess">
+                        <p>User created successfully!</p>
+                    </div>
+
+                    <!-- Create User Form -->
+                    <form class="create-user-form" id="createUserForm">
+                        <div class="form-group">
+                            <label for="userName">Full Name</label>
+                            <input type="text" id="userName" name="name" class="form-input" required>
+                            <span class="error-text" id="nameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userEmail">Email Address</label>
+                            <input type="email" id="userEmail" name="email" class="form-input" required>
+                            <span class="error-text" id="emailError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userPassword">Password</label>
+                            <input type="password" id="userPassword" name="password" class="form-input" required minlength="6">
+                            <span class="error-text" id="passwordError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userRole">Role</label>
+                            <select id="userRole" name="role" class="form-select" required>
+                                <option value="user">User</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userStatus">Status</label>
+                            <select id="userStatus" name="status" class="form-select" required>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                                <option value="suspended">Suspended</option>
+                            </select>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Create User</button>
+                            <button type="reset" class="btn btn-secondary">Reset Form</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Edit Post Modal -->
+    <div class="modal hidden" id="editPostModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeEditModal">&times;</span>
+            <h3>Edit Post</h3>
+            <form id="editPostForm">
+                <div class="form-group">
+                    <label for="editPostTitle">Post Title</label>
+                    <input type="text" id="editPostTitle" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPostContent">Post Content</label>
+                    <textarea id="editPostContent" class="form-textarea" rows="8" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Update Post</button>
+                    <button type="button" class="btn btn-secondary" id="cancelEdit">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal hidden" id="deleteModal">
+        <div class="modal-content">
+            <h3>Confirm Delete</h3>
+            <p>Are you sure you want to delete this post? This action cannot be undone.</p>
+            <div class="form-actions">
+                <button class="btn btn-danger" id="confirmDelete">Delete</button>
+                <button class="btn btn-secondary" id="cancelDelete">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div class="modal hidden" id="editUserModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeEditUserModal">&times;</span>
+            <h3>Edit User</h3>
+            <form id="editUserForm">
+                <div class="form-group">
+                    <label for="editUserName">Full Name</label>
+                    <input type="text" id="editUserName" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="editUserEmail">Email Address</label>
+                    <input type="email" id="editUserEmail" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="editUserRole">Role</label>
+                    <select id="editUserRole" class="form-select" required>
+                        <option value="user">User</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editUserStatus">Status</label>
+                    <select id="editUserStatus" class="form-select" required>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="suspended">Suspended</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Update User</button>
+                    <button type="button" class="btn btn-secondary" id="cancelEditUser">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete User Confirmation Modal -->
+    <div class="modal hidden" id="deleteUserModal">
+        <div class="modal-content">
+            <h3>Confirm Delete User</h3>
+            <p>Are you sure you want to delete this user? This action cannot be undone and will also delete all their posts.</p>
+            <div class="form-actions">
+                <button class="btn btn-danger" id="confirmDeleteUser">Delete User</button>
+                <button class="btn btn-secondary" id="cancelDeleteUser">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

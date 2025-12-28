@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Blog - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>Simple Blog</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="login.html" class="nav-link" id="loginLink">Login</a>
+                <a href="register.html" class="nav-link" id="registerLink">Register</a>
+                <a href="admin.html" class="nav-link hidden" id="adminLink">Dashboard</a>
+                <button class="btn btn-secondary hidden" id="logoutBtn">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h2>Welcome to Simple Blog</h2>
+                <p>Discover amazing stories and insights from our community</p>
+            </section>
+
+            <!-- Blog Posts Section -->
+            <section class="blog-posts">
+                <h3>Latest Posts</h3>
+                <div class="posts-grid" id="postsContainer">
+                    <!-- Posts will be dynamically loaded here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Simple Blog. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Post Detail Modal -->
+    <div class="modal hidden" id="postModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <div id="modalContent">
+                <!-- Post details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
